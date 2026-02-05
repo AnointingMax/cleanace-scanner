@@ -48,14 +48,11 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
             alt=""
             className='mx-auto w-40 h-15'
          />
-         <p className="font-bold text-xl">{order.id}</p>
-         <p className="font-bold">{serialNumber}/{order.pieces}</p>
-         <p className="font-semibold">{garment.type}</p>
-         <p className="font-semibold capitalize">{returnColors(garment.color1, garment.color2)}</p>
-         <p className="font-semibold capitalize">{garment.notes}</p>
-         <p className="font-semibold text-xl capitalize">
-            {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}
-         </p>
+         <p className="font-bold text-xl">{order.id} | {serialNumber} / {order.pieces} | {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
+         <p className="font-semibold mb-6">{garment.type} | {returnColors(garment.color1, garment.color2)} | {garment.notes}</p>
+         <p className="font-semibold capitalize">{order.id}</p>
+         <p className="font-semibold capitalize">{serialNumber} / {order.pieces}</p>
+         <p className="font-semibold text-xl capitalize">{format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
       </div>
    );
 };
