@@ -54,7 +54,7 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
          <p className="font-semibold capitalize">{returnColors(garment.color1, garment.color2)}</p>
          <p className="font-semibold capitalize">{garment.notes}</p>
          <p className="font-semibold capitalize">
-            {format(fromUnixTime(Number(order.createdDate)), "dd MMM")} / {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}
+            {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}
          </p>
       </div>
    );
