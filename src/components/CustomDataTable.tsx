@@ -26,7 +26,7 @@ const CustomDataTable = <T,>({
          style: {
             ...(!!props?.data?.length && { border: "1px solid #EAEBF0" }),
             borderRadius: 10,
-            marginBottom: "4rem",
+            marginBottom: "1.5rem",
             backgroundColor: "transparent",
             overflow: "auto",
             "&>div": { backgroundColor: "transparent" },
@@ -47,7 +47,7 @@ const CustomDataTable = <T,>({
             fontSize: "0.875rem",
             fontWeight: 500,
             color: "#596780",
-            backgroundColor: "#FFFFFFF6",
+            backgroundColor: "#eff0f5",
          },
       },
    }

@@ -42,7 +42,7 @@ const OrderDetails = () => {
       },
       {
          name: "Action",
-         cell: (row) => <PrintTags garments={[row]} order={order} />,
+         cell: (row, index) => <PrintTags garments={[row]} order={order} serialNumber={index} />,
          width: "100px",
          compact: true
       },

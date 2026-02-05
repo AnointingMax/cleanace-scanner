@@ -8,10 +8,11 @@ import { padBarcodeID, returnColors } from '@/lib/utils';
 type Props = {
    garments: TGarment[];
    order: TOrder;
-   buttonText?: string
+   buttonText?: string;
+   serialNumber?: number;
 }
 
-const PrintTags = ({ garments, order, buttonText = "Print" }: Props) => {
+const PrintTags = ({ garments, order, serialNumber, buttonText = "Print" }: Props) => {
    const printRef = useRef<HTMLDivElement>(null);
 
    const triggerPrint = useReactToPrint({
@@ -30,7 +31,7 @@ const PrintTags = ({ garments, order, buttonText = "Print" }: Props) => {
                   key={garment.barcodeID}
                   garment={garment}
                   order={order}
-                  serialNumber={index + 1}
+                  serialNumber={(serialNumber ?? index) + 1}
                />
             ))}
          </div>
@@ -45,11 +46,11 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
          <img
             src={`https://mobiledemand-barcode.azurewebsites.net/barcode/image?content=${padBarcodeID(garment.barcodeID)}&size=200&symbology=CODE_128&format=png&text=true`}
             alt=""
-            className='mx-auto size-37.5'
+            className='mx-auto w-37.5 h-15'
          />
          <p className="font-bold">{order.id}</p>
          <p className="font-bold">{serialNumber}/{order.pieces}</p>
-         <p className="font-semibold">TYPE</p>
+         {/* <p className="font-semibold">TYPE</p> */}
          <p className="font-semibold capitalize">{returnColors(garment.color1, garment.color2)}</p>
          <p className="font-semibold capitalize">{garment.notes}</p>
          <p className="font-semibold capitalize">
