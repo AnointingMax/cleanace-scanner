@@ -1,7 +1,7 @@
 import { getCustomer, getOrder, getOrderGarments, type TGarment, type TOrder } from "@/api";
 import { CustomDataTable, PrintTags } from "@/components";
 import { Button } from "@/components/ui/button"
-import { extractGarments, padBarcodeID, returnColors } from "@/lib/utils";
+import { attachGarmentTypes, extractGarments, padBarcodeID, returnColors } from "@/lib/utils";
 import { useSuspenseQueries, useQuery } from "@tanstack/react-query";
 import { format, fromUnixTime } from "date-fns";
 import { ArrowLeft } from "lucide-react"
@@ -27,18 +27,25 @@ const OrderDetails = () => {
    const order = rawOrders.Orders.at(0)!;
    const garments = rawGarments.garments!
 
+   const enrichedGarments = attachGarmentTypes({
+      summary: order.summary,
+      garments,
+   });
+
    const columns: TableColumn<TGarment>[] = [
       {
          name: "Garment ID",
          selector: (row) => padBarcodeID(row.barcodeID),
+         width: "130px",
+      },
+      {
+         name: "Type",
+         selector: (row) => row.type,
+         grow: 1.25
       },
       {
          name: "Color",
          selector: (row) => returnColors(row.color1, row.color2),
-      },
-      {
-         name: "Notes",
-         selector: (row) => row.notes,
       },
       {
          name: "Action",
@@ -51,11 +58,11 @@ const OrderDetails = () => {
    return (
       <div className="h-dvh bg-[#f1f2f6] flex items-center justify-center">
          <div className="bg-white py-8 px-4 w-full max-w-200 max-h-[75vh] overflow-y-scroll border border-gray-150 rounded-md grid gap-6">
-            <Header garments={garments} order={order} />
-            <CustomerInfo garmentNumber={garments.length} order={order} customerID={order.customerID} />
-            <CustomDataTable columns={columns} data={garments} />
+            <Header garments={enrichedGarments} order={order} />
+            <CustomerInfo garmentNumber={enrichedGarments.length} order={order} customerID={order.customerID} />
+            <CustomDataTable columns={columns} data={enrichedGarments} />
             <div className="flex justify-center">
-               <PrintTags garments={garments} order={order} buttonText="Print All" />
+               <PrintTags garments={enrichedGarments} order={order} buttonText="Print All" />
             </div>
          </div>
       </div>

@@ -50,7 +50,7 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
          />
          <p className="font-bold">{order.id}</p>
          <p className="font-bold">{serialNumber}/{order.pieces}</p>
-         {/* <p className="font-semibold">TYPE</p> */}
+         <p className="font-semibold">{garment.type}</p>
          <p className="font-semibold capitalize">{returnColors(garment.color1, garment.color2)}</p>
          <p className="font-semibold capitalize">{garment.notes}</p>
          <p className="font-semibold capitalize">

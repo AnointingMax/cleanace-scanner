@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { COLORS } from "./constants"
+import { COLORS, GARMENT_PIECES } from "./constants"
+import type { TGarment } from "@/api"
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -45,4 +46,46 @@ export function extractGarments(summary: string): GarmentCount[] {
       };
     })
     .filter(Boolean) as GarmentCount[];
+}
+
+function expandGarmentTypes(summary: string): string[] {
+  const parsed = extractGarments(summary);
+  const expanded: string[] = [];
+
+  for (const { name, count } of parsed) {
+    const piecesPerUnit = GARMENT_PIECES[name];
+
+    if (!piecesPerUnit) {
+      throw new Error(`Unknown garment type: ${name}`);
+    }
+
+    // count = number of ordered units
+    // piecesPerUnit = physical garments per unit
+    const totalPhysical = count * piecesPerUnit;
+
+    for (let i = 0; i < totalPhysical; i++) {
+      expanded.push(name);
+    }
+  }
+
+  return expanded;
+}
+
+export function attachGarmentTypes({
+  summary,
+  garments,
+}: {
+  summary: string;
+  garments: Omit<TGarment, "type">[];
+}): TGarment[] {
+  const expandedTypes = expandGarmentTypes(summary);
+
+  if (expandedTypes.length !== garments.length) {
+    throw new Error(`Garment count mismatch (expected ${expandedTypes.length} but got ${garments.length})`);
+  }
+
+  return garments.map((garment, index) => ({
+    ...garment,
+    type: expandedTypes[index],
+  }));
 }

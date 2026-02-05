@@ -1,3 +1,5 @@
+export { default as GARMENT_PIECES } from "@/lib/garments.json";
+
 export const COLORS = {
    14: "Beige",
    1: "Black",
