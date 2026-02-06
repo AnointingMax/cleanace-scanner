@@ -58,7 +58,7 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
                {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}
             </p>
          </div>
-         <div className='text-center grid mb-13 border-b pb-3'>
+         <div className='text-center grid mb-8 border-b pb-3'>
             <p className="font-semibold capitalize">{order.id}</p>
             <p className="font-semibold capitalize">{serialNumber} / {order.pieces}</p>
             <p className="font-semibold text-xl capitalize">{format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
