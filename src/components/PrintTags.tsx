@@ -42,19 +42,20 @@ const PrintTags = ({ garments, order, serialNumber, buttonText = "Print" }: Prop
 
 const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: TOrder, serialNumber: number }) => {
    return (
-      <div className='text-center grid mb-16'>
+      <div className='items-center grid mb-16'>
          <img
             src={`https://mobiledemand-barcode.azurewebsites.net/barcode/image?content=${padBarcodeID(garment.barcodeID)}&size=200&symbology=CODE_128&format=png&text=true`}
             alt=""
             className='mx-auto w-40 h-15'
          />
-         <p className="font-bold text-xl">{order.id} | {serialNumber} / {order.pieces} | {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
-         <p className="font-semibold mb-6">{garment.type} | {returnColors(garment.color1, garment.color2)} | {garment.notes}</p>
-         <p className="font-semibold capitalize">{order.id}</p>
-         <p className="font-semibold capitalize">{serialNumber} / {order.pieces}</p>
-         <p className="font-semibold text-xl capitalize">{format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
+         <p className="flex items-center justify-center font-bold text-xl">{order.id} <Divider /> {serialNumber} / {order.pieces} <Divider /> {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
+         <p className="flex items-center justify-center font-semibold mb-6">{garment.type} <Divider /> {returnColors(garment.color1, garment.color2)} <Divider /> {garment.notes}</p>
+         <p className="flex items-center justify-center font-semibold capitalize">{order.id} <Divider /> {serialNumber} / {order.pieces} <Divider /> {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
       </div>
    );
 };
 
+const Divider = () => {
+   return <span className='font-bold text-4xl px-2'> | </span>
+}
 export default PrintTags
