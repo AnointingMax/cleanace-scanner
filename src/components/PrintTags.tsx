@@ -42,21 +42,28 @@ const PrintTags = ({ garments, order, serialNumber, buttonText = "Print" }: Prop
 
 const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: TOrder, serialNumber: number }) => {
    return (
-      <div className='text-center grid mb-16'>
-         <img
-            src={`https://mobiledemand-barcode.azurewebsites.net/barcode/image?content=${padBarcodeID(garment.barcodeID)}&size=200&symbology=CODE_128&format=png&text=true`}
-            alt=""
-            className='mx-auto w-40 h-15'
-         />
-         <p className="font-bold text-xl">{order.id}</p>
-         <p className="font-bold">{serialNumber}/{order.pieces}</p>
-         <p className="font-semibold">{garment.type}</p>
-         <p className="font-semibold capitalize">{returnColors(garment.color1, garment.color2)}</p>
-         <p className="font-semibold capitalize">{garment.notes}</p>
-         <p className="font-semibold text-xl capitalize">
-            {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}
-         </p>
-      </div>
+      <>
+         <div className='text-center grid mb-5 border-b pb-3'>
+            <img
+               src={`https://mobiledemand-barcode.azurewebsites.net/barcode/image?content=${padBarcodeID(garment.barcodeID)}&size=200&symbology=CODE_128&format=png&text=true`}
+               alt=""
+               className='mx-auto w-40 h-15'
+            />
+            <p className="font-bold text-xl">{order.id}</p>
+            <p className="font-bold">{serialNumber}/{order.pieces}</p>
+            <p className="font-semibold">{garment.type}</p>
+            <p className="font-semibold capitalize">{returnColors(garment.color1, garment.color2)}</p>
+            <p className="font-semibold capitalize">{garment.notes}</p>
+            <p className="font-semibold text-xl capitalize">
+               {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}
+            </p>
+         </div>
+         <div className='text-center grid mb-13 border-b pb-3'>
+            <p className="font-semibold capitalize">{order.id}</p>
+            <p className="font-semibold capitalize">{serialNumber} / {order.pieces}</p>
+            <p className="font-semibold text-xl capitalize">{format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
+         </div>
+      </>
    );
 };
 
