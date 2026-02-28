@@ -24,6 +24,8 @@ export function padBarcodeID(str: string): string {
   return '1' + '0'.repeat(zerosNeeded) + str;
 }
 
+export const unPadBarcodeID = (str: string) => str.replace(/^10+/, "");
+
 type GarmentCount = {
   name: string;
   count: number;

@@ -2,8 +2,8 @@ import type { TGarment, TOrder } from '@/api';
 import { useRef } from 'react';
 import { useReactToPrint } from 'react-to-print';
 import { Button } from './ui/button';
-import { format, fromUnixTime } from "date-fns";
-import { padBarcodeID, returnColors } from '@/lib/utils';
+// import { format, fromUnixTime } from "date-fns";
+import { returnColors, padBarcodeID } from '@/lib/utils';
 
 type Props = {
    garments: TGarment[];
@@ -40,7 +40,7 @@ const PrintTags = ({ garments, order, serialNumber, buttonText = "Print" }: Prop
 }
 
 
-const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: TOrder, serialNumber: number }) => {
+const PrintTag = ({ garment }: { garment: TGarment, order: TOrder, serialNumber: number }) => {
    return (
       <>
          <div className='text-center grid mb-5 border-b-2 border-black pb-3'>
@@ -49,20 +49,20 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
                alt=""
                className='mx-auto w-40 h-15'
             />
-            <p className="font-bold text-xl">{order.id}</p>
-            <p className="font-bold">{serialNumber}/{order.pieces}</p>
+            <p className="font-bold text-xl">{garment.barcodeID}</p>
+            {/* <p className="font-bold">{serialNumber}/{order.pieces}</p> */}
             <p className="font-semibold">{garment.type}</p>
             <p className="font-semibold capitalize">{returnColors(garment.color1, garment.color2)}</p>
             <p className="font-semibold capitalize">{garment.notes}</p>
-            <p className="font-semibold text-xl capitalize">
+            {/* <p className="font-semibold text-xl capitalize">
                {format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}
-            </p>
+            </p> */}
          </div>
-         <div className='text-center grid mb-8 border-b-2 border-black pb-3'>
+         {/* <div className='text-center grid mb-8 border-b-2 border-black pb-3'>
             <p className="font-semibold capitalize">{order.id}</p>
             <p className="font-semibold capitalize">{serialNumber} / {order.pieces}</p>
             <p className="font-semibold text-xl capitalize">{format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
-         </div>
+         </div> */}
       </>
    );
 };
