@@ -74,8 +74,10 @@ function expandGarmentTypes(summary: string): string[] {
 export function attachGarmentTypes({
   summary,
   garments,
+  name
 }: {
   summary: string;
+  name: string;
   garments: Omit<TGarment, "type">[];
 }): TGarment[] {
   const expandedTypes = expandGarmentTypes(summary);
@@ -87,5 +89,6 @@ export function attachGarmentTypes({
   return garments.map((garment, index) => ({
     ...garment,
     type: expandedTypes[index],
+    name
   }));
 }

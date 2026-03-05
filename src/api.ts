@@ -54,6 +54,7 @@ export type TGarment = {
    color2: string;
    notes: string;
    type: string;
+   name: string;
 }
 
 export const getOrder = (data): Promise<APIResponse<{ Orders: TOrder[] }>> => api.post("/getOrders", data);

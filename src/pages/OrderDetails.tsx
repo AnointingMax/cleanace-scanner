@@ -20,16 +20,25 @@ const OrderDetails = () => {
          {
             queryKey: ["order-garments", orderID],
             queryFn: () => getOrderGarments({ orderID }),
-         }
+         },
       ],
    });
 
    const order = rawOrders.Orders.at(0)!;
    const garments = rawGarments.garments!
 
+   const { data: rawCustomer } = useQuery({
+      queryKey: ["customer", order?.customerID],
+      queryFn: () => getCustomer({ customerID: order?.customerID }),
+      enabled: !!order?.customerID
+   })
+
+   const name = rawCustomer?.Name
+
    const enrichedGarments = attachGarmentTypes({
       summary: order.summary,
       garments,
+      name: name!
    });
 
    const columns: TableColumn<TGarment>[] = [
