@@ -1,7 +1,7 @@
 import { getCustomer, getOrder, getOrderGarments, type TGarment, type TOrder } from "@/api";
 import { CustomDataTable, PrintTags } from "@/components";
 import { Button } from "@/components/ui/button"
-import { attachGarmentTypes, extractGarments, returnColors, unPadBarcodeID } from "@/lib/utils";
+import { attachGarmentTypes, extractGarments, padBarcodeID, returnColors } from "@/lib/utils";
 import { useSuspenseQueries, useQuery } from "@tanstack/react-query";
 import { format, fromUnixTime } from "date-fns";
 import { ArrowLeft } from "lucide-react"
@@ -35,7 +35,7 @@ const OrderDetails = () => {
    const columns: TableColumn<TGarment>[] = [
       {
          name: "Garment ID",
-         selector: (row) => unPadBarcodeID(row.barcodeID),
+         selector: (row) => padBarcodeID(row.barcodeID),
          width: "130px",
       },
       {
