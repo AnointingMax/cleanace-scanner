@@ -1,13 +1,18 @@
 import { Suspense } from 'react';
 import './App.css'
 import { createBrowserRouter, RouterProvider } from "react-router-dom"
-import { OrderDetails, Search } from './pages';
+import { Error, OrderDetails, Search } from './pages';
 import { Loader } from './components';
 
 function App() {
   const router = createBrowserRouter([
-    { path: "", element: <Search /> },
-    { path: ":orderID", element: <OrderDetails /> },
+    {
+      ErrorBoundary: Error,
+      children: [
+        { path: "", element: <Search /> },
+        { path: ":orderID", element: <OrderDetails /> },
+      ]
+    }
   ]);
 
   return (
