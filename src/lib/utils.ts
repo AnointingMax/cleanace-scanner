@@ -29,6 +29,10 @@ type GarmentCount = {
   count: number;
 };
 
+function stripSourceSuffix(name: string) {
+  return name.replace(/\s*\(([A-Z])\)\s*$/, "").trim();
+}
+
 export function extractGarments(summary: string): GarmentCount[] {
   return (summary ?? "")
     .split(/<br\s*\/?>/i)
@@ -53,7 +57,9 @@ function expandGarmentTypes(summary: string): string[] {
   const expanded: string[] = [];
 
   for (const { name, count } of parsed) {
-    const piecesPerUnit = GARMENT_PIECES[name];
+    const cleanName = stripSourceSuffix(name);
+
+    const piecesPerUnit = GARMENT_PIECES[cleanName];
 
     if (!piecesPerUnit) {
       throw new Error(`Unknown garment type: ${name}`);
