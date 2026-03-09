@@ -33,12 +33,12 @@ const OrderDetails = () => {
       enabled: !!order?.customerID
    })
 
-   const name = rawCustomer?.Name
+   const customerName = rawCustomer?.Name
 
    const enrichedGarments = attachGarmentTypes({
       summary: order.summary,
       garments,
-      name: name!
+      customerName: customerName!
    });
 
    const columns: TableColumn<TGarment>[] = [
