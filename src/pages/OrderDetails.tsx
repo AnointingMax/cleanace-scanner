@@ -1,39 +1,43 @@
 import { getCustomer, getOrder, getOrderGarments, type TGarment, type TOrder } from "@/api";
 import { CustomDataTable, PrintTags } from "@/components";
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
+import { storeKeys } from "@/lib/constants";
 import { attachGarmentTypes, extractGarments, padBarcodeID, returnColors } from "@/lib/utils";
 import { useSuspenseQueries, useQuery } from "@tanstack/react-query";
 import { format, fromUnixTime } from "date-fns";
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft } from "lucide-react";
 import type { TableColumn } from "react-data-table-component";
-import { useNavigate, useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom";
 
 const OrderDetails = () => {
-   const { orderID } = useParams();
+   const { store, orderID } = useParams();
 
    const [{ data: rawOrders }, { data: rawGarments }] = useSuspenseQueries({
       queries: [
          {
-            queryKey: ["order", orderID],
-            queryFn: () => getOrder({ orderID }),
+            queryKey: ["order", orderID, store],
+            queryFn: () => getOrder({ orderID, store }),
          },
          {
-            queryKey: ["order-garments", orderID],
-            queryFn: () => getOrderGarments({ orderID }),
+            queryKey: ["order-garments", orderID, store],
+            queryFn: () => getOrderGarments({ orderID, store }),
          },
       ],
    });
 
    const order = rawOrders.Orders.at(0)!;
-   const garments = rawGarments.garments!
+
+   if (!order) throw new Error(`Order ${orderID} not found at ${storeKeys[store!].name}`);
+
+   const garments = rawGarments.garments!;
 
    const { data: rawCustomer } = useQuery({
       queryKey: ["customer", order?.customerID],
-      queryFn: () => getCustomer({ customerID: order?.customerID }),
+      queryFn: () => getCustomer({ customerID: order?.customerID, store }),
       enabled: !!order?.customerID
-   })
+   });
 
-   const customerName = rawCustomer?.Name
+   const customerName = rawCustomer?.Name;
 
    const enrichedGarments = attachGarmentTypes({
       summary: order.summary,
@@ -62,7 +66,7 @@ const OrderDetails = () => {
          width: "100px",
          compact: true
       },
-   ]
+   ];
 
    return (
       <div className="h-dvh bg-[#f1f2f6] flex items-center justify-center">
@@ -75,10 +79,10 @@ const OrderDetails = () => {
             </div>
          </div>
       </div>
-   )
-}
+   );
+};
 
-const Header = ({ garments, order }: { garments: TGarment[]; order: TOrder }) => {
+const Header = ({ garments, order }: { garments: TGarment[]; order: TOrder; }) => {
    const navigate = useNavigate();
    const { orderID } = useParams();
 
@@ -90,17 +94,17 @@ const Header = ({ garments, order }: { garments: TGarment[]; order: TOrder }) =>
          <p className="text-gray-600 font-semibold text-xl">#Order {orderID}</p>
          <PrintTags garments={garments} order={order} buttonText="Print All" />
       </div>
-   )
-}
+   );
+};
 
-const CustomerInfo = ({ garmentNumber, order, customerID }: { garmentNumber: number, order: TOrder, customerID: string | undefined }) => {
+const CustomerInfo = ({ garmentNumber, order, customerID }: { garmentNumber: number, order: TOrder, customerID: string | undefined; }) => {
    const { data: rawCustomer } = useQuery({
       queryKey: ["customer", customerID],
       queryFn: () => getCustomer({ customerID }),
       enabled: !!customerID
-   })
+   });
 
-   const name = rawCustomer?.Name
+   const name = rawCustomer?.Name;
 
    return (
       <div className="grid grid-cols-2 divide-x divide-y divide-gray-300 border border-gray-300 *:p-2" >
@@ -122,8 +126,8 @@ const CustomerInfo = ({ garmentNumber, order, customerID }: { garmentNumber: num
             Date Created: <span className="font-semibold text-black">{format(fromUnixTime(Number(order.createdDate ?? 0)), "dd MMM")}</span>
          </p>
       </div>
-   )
-}
+   );
+};
 
 
-export default OrderDetails
+export default OrderDetails;
