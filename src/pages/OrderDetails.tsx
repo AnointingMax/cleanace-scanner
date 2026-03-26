@@ -88,7 +88,7 @@ const Header = ({ garments, order }: { garments: TGarment[]; order: TOrder; }) =
 
    return (
       <div className="flex items-center justify-between">
-         <Button variant="ghost" className="py-1.5" onClick={() => navigate("..")}>
+         <Button variant="ghost" className="py-1.5" onClick={() => navigate("/")}>
             <ArrowLeft />Back
          </Button>
          <p className="text-gray-600 font-semibold text-xl">#Order {orderID}</p>
