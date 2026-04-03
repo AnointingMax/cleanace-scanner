@@ -4,13 +4,14 @@ import { useReactToPrint } from 'react-to-print';
 import { Button } from './ui/button';
 import { format, fromUnixTime } from "date-fns";
 import { padBarcodeID, returnColors } from '@/lib/utils';
+import { useParams } from 'react-router-dom';
 
 type Props = {
    garments: TGarment[];
    order: TOrder;
    buttonText?: string;
    serialNumber?: number;
-}
+};
 
 const PrintTags = ({ garments, order, serialNumber, buttonText = "Print" }: Props) => {
    const printRef = useRef<HTMLDivElement>(null);
@@ -36,16 +37,18 @@ const PrintTags = ({ garments, order, serialNumber, buttonText = "Print" }: Prop
             ))}
          </div>
       </>
-   )
-}
+   );
+};
 
 
-const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: TOrder, serialNumber: number }) => {
+const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: TOrder, serialNumber: number; }) => {
+   const { store } = useParams();
+
    return (
       <>
          <div className='text-center grid mb-5 border-b-2 border-black pb-3'>
             <img
-               src={`https://mobiledemand-barcode.azurewebsites.net/barcode/image?content=${padBarcodeID(garment.barcodeID)}&size=350&symbology=CODE_128&format=png&text=true`}
+               src={`https://mobiledemand-barcode.azurewebsites.net/barcode/image?content=${padBarcodeID(garment.barcodeID, store!)}&size=350&symbology=CODE_128&format=png&text=true`}
                alt=""
                className='mx-auto w-40 h-15'
             />
@@ -68,4 +71,4 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
    );
 };
 
-export default PrintTags
+export default PrintTags;

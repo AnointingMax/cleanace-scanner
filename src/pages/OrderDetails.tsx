@@ -48,7 +48,7 @@ const OrderDetails = () => {
    const columns: TableColumn<TGarment>[] = [
       {
          name: "Garment ID",
-         selector: (row) => padBarcodeID(row.barcodeID),
+         selector: (row) => padBarcodeID(row.barcodeID, store!),
          width: "130px",
       },
       {

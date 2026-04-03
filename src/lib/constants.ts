@@ -50,9 +50,11 @@ export const storeKeys = {
 	mainland: {
 		name: "Mainland Cluster",
 		key: import.meta.env.VITE_APP_CLEANACE_MAINLAND_APIKEY,
+		barcodeStart: "1",
 	},
 	island: {
 		name: "Island Cluster",
 		key: import.meta.env.VITE_APP_CLEANACE_ISLAND_APIKEY,
+		barcodeStart: "2",
 	},
 };
