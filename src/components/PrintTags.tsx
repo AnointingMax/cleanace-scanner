@@ -47,7 +47,7 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
    return (
       <div>
          <div className='border-b-2 border-black'>
-            <div className='text-center grid mb-5 pb-3 max-w-[140px] mx-auto'>
+            <div className='text-center grid mb-5 pb-3 max-w-37.5 mx-auto'>
                <img
                   src={`https://mobiledemand-barcode.azurewebsites.net/barcode/image?content=${padBarcodeID(garment.barcodeID, store!)}&size=350&symbology=CODE_128&format=png&text=true`}
                   alt=""
@@ -65,7 +65,7 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
             </div>
          </div>
          <div className='border-b-2 border-black'>
-            <div className='text-center grid mb-8 pb-3 max-w-[140px] mx-auto'>
+            <div className='text-center grid mb-8 pb-3 max-w-37.5 mx-auto'>
                <p className="font-semibold text-xl capitalize">{order.id}</p>
                <p className="font-semibold text-xl capitalize">{serialNumber} / {order.pieces}</p>
                <p className="font-semibold text-2xl capitalize">{format(fromUnixTime(Number(order.deliveryDate)), "dd MMM")}</p>
