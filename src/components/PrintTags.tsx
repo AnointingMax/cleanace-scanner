@@ -49,9 +49,9 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
          <div className='border-b-2 border-black'>
             <div className='text-center grid mb-5 pb-3 max-w-37.5 mx-auto'>
                <img
-                  src={`https://mobiledemand-barcode.azurewebsites.net/barcode/image?content=${padBarcodeID(garment.barcodeID, store!)}&size=350&symbology=CODE_128&format=png&text=true`}
+                  src={`https://barcode.tec-it.com/barcode.ashx?data=${padBarcodeID(garment.barcodeID, store!)}&translate-esc=on&imagetype=Jpg&download=true`}
                   alt=""
-                  className='mx-auto w-40 h-15'
+                  className='mx-auto w-45 h-20'
                />
                <p className="font-bold text-3xl">{order.id}</p>
                <p className="font-bold text-xl">{serialNumber}/{order.pieces}</p>
