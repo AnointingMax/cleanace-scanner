@@ -51,7 +51,7 @@ const PrintTag = ({ garment, order, serialNumber }: { garment: TGarment, order: 
                <img
                   src={`https://barcode.tec-it.com/barcode.ashx?data=${padBarcodeID(garment.barcodeID, store!)}&translate-esc=on&imagetype=Jpg&download=true`}
                   alt=""
-                  className='mx-auto w-45 h-20'
+                  className='mx-auto w-30 h-20'
                />
                <p className="font-bold text-3xl">{order.id}</p>
                <p className="font-bold text-xl">{serialNumber}/{order.pieces}</p>
